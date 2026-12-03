@@ -1,0 +1,13 @@
+IMÁGENES Y GIFS DE LAS SEÑAS
+============================
+Guarda aquí cada imagen o gif con este nombre:  <lección>-<nombre>.<extensión>
+
+Abecedario:  abc-a.gif, abc-b.gif, ... abc-n.gif, abc-enie.gif (para la Ñ), abc-o.gif, ...
+Colores:     col-rojo.gif, col-naranja.gif, col-amarillo.gif, col-verde.gif, col-celeste.gif, col-azul.gif,
+             col-morado.gif, col-rosado.gif, col-cafe.gif, col-negro.gif, col-blanco.gif, col-gris.gif
+Animales:    ani-gato.gif, ani-vaca.gif, ani-perro.gif, ani-leon.gif, ani-jirafa.gif, ani-conejo.gif,
+             ani-pez.gif, ani-pollito.gif, ani-tortuga.gif, ani-mariposa.gif
+
+Todo en minúsculas, sin tildes. Extensiones que acepta: gif, webp, png, jpg.
+Cuando el archivo existe, aparece solo en la lección. Si no existe, se ve el recuadro "Aquí irá la seña en LSEC".
+En el juego la ayuda siempre está tapada.

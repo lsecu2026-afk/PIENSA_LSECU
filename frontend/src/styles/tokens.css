@@ -1,0 +1,54 @@
+/* Colores y fuentes de la plataforma. Cambia aquí y se actualiza en todas las pantallas. */
+:root {
+  --bg: #F6FCEC;
+  --surface: #FFFFFF;
+  --ink: #2A1759;
+  --muted: #62567F;
+  --line: #E2EBD2;
+  --purple: #8456C6;
+  --purple-deep: #4B2A8C;
+  --btn: #6A3FB8;
+  --btn-ink: #FFFFFF;
+  --green: #7ED6A0;
+  --green-deep: #2E9F68;
+  --yellow: #FFC94D;
+  --pink: #F2739B;
+  --sky: #7CCBF6;
+  --pa-pink: #FFC8DD;
+  --pa-peach: #FFD6A5;
+  --pa-yellow: #FDFFB6;
+  --pa-mint: #CAFFBF;
+  --pa-aqua: #9BF6FF;
+  --pa-sky: #A0C4FF;
+  --pa-lav: #BDB2FF;
+  --teal: #0A8C96;
+  --veil: rgba(255, 255, 255, 0.12);
+  --on-bright: #2A1759;
+  --danger: #D6336C;
+  --soft: color-mix(in srgb, var(--green) 16%, var(--surface));
+  --shadow: 0 14px 34px rgba(75, 42, 140, 0.13);
+  --font-display: 'Fredoka', 'Trebuchet MS', 'Segoe UI Rounded', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #17142B; --surface: #241E42; --ink: #F5F1FF; --muted: #BDB3E0; --line: #3A3366;
+    --purple: #A98AE2; --purple-deep: #DCCDFF; --btn: #8A5FD6; --btn-ink: #FFFFFF;
+    --green: #7ED6A0; --green-deep: #8FE3B0; --yellow: #FFD166; --pink: #F68BAE; --sky: #7CCBF6;
+    --danger: #FF8FB1;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    --teal: #5FE3E3; --veil: rgba(23, 20, 43, 0.84);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #17142B; --surface: #241E42; --ink: #F5F1FF; --muted: #BDB3E0; --line: #3A3366;
+  --purple: #A98AE2; --purple-deep: #DCCDFF; --btn: #8A5FD6; --btn-ink: #FFFFFF;
+  --green: #7ED6A0; --green-deep: #8FE3B0; --yellow: #FFD166; --pink: #F68BAE; --sky: #7CCBF6;
+  --danger: #FF8FB1;
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --teal: #5FE3E3; --veil: rgba(23, 20, 43, 0.84);
+  color-scheme: dark;
+}

@@ -1,0 +1,55 @@
+// Base de datos. En desarrollo usa SQLite (un archivo). Para producción cambia
+// provider a "postgresql" y DATABASE_URL a la dirección de tu PostgreSQL.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Roles: estudiante | familia | docente | admin (se validan en el código, SQLite no tiene enum)
+model User {
+  id           String   @id @default(cuid())
+  role         String
+  name         String
+  username     String   @unique // se guarda en minúsculas
+  passwordHash String
+  email        String?
+  school       String?
+  approved     Boolean  @default(true)
+  active       Boolean  @default(true)
+  familyId     String?
+  teacherId    String?
+  createdAt    DateTime @default(now())
+
+  family   User?  @relation("Family", fields: [familyId], references: [id], onDelete: SetNull)
+  children User[] @relation("Family")
+  teacher  User?  @relation("Teacher", fields: [teacherId], references: [id], onDelete: SetNull)
+  students User[] @relation("Teacher")
+
+  progress Progress?
+  learned  Learned[]
+
+  @@index([role])
+  @@index([familyId])
+  @@index([teacherId])
+}
+
+model Progress {
+  userId   String    @id
+  seconds  Int       @default(0)
+  lastSeen DateTime?
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Una fila por seña aprendida, con la clave "abc:A", "col:Rojo", "ani:Gato"
+model Learned {
+  userId String
+  key    String
+  at     DateTime @default(now())
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, key])
+}
