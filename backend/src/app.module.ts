@@ -11,8 +11,10 @@ import { UsersModule } from './users/users.module'
 
 @Module({
   imports: [
-    // Límite general: 120 peticiones por minuto por dirección (el login tiene uno más estricto)
-    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
+    // Límite general por IP: red de seguridad contra abusos. Es alto porque una escuela entera comparte IP y cada
+    // estudiante envía un latido cada 10 s (25 niños = 150 peticiones por minuto solo de latidos).
+    // Se cambia con GLOBAL_RATE_LIMIT. El login y el registro tienen sus propios límites, más estrictos.
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: Number(process.env.GLOBAL_RATE_LIMIT) || 1200 }]),
     PrismaModule,
     AuthModule,
     UsersModule,

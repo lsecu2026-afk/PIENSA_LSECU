@@ -5,6 +5,7 @@ import * as bcrypt from 'bcryptjs'
 import { toPublic } from '../common/public-user'
 import { PrismaService } from '../prisma/prisma.service'
 import { LoginDto, RegisterDto } from './auth.dto'
+import { LoginAttemptsService } from './login-attempts.service'
 
 // Hash falso para gastar el mismo tiempo cuando el usuario no existe (evita adivinar usuarios por la demora)
 const DUMMY_HASH = bcrypt.hashSync('no-existe', 10)
@@ -14,16 +15,22 @@ export class AuthService {
   constructor(
     private prisma: PrismaService,
     private jwt: JwtService,
+    private attempts: LoginAttemptsService,
   ) {}
 
   private token(userId: string) {
     return this.jwt.signAsync({ sub: userId })
   }
 
-  async login(dto: LoginDto) {
+  async login(dto: LoginDto, ip: string) {
+    this.attempts.assertAllowed(ip, dto.username)
     const user = await this.prisma.user.findUnique({ where: { username: dto.username.trim().toLowerCase() } })
     const okPass = await bcrypt.compare(dto.password, user?.passwordHash ?? DUMMY_HASH)
-    if (!user || user.role !== dto.role || !okPass) throw new UnauthorizedException('Usuario o contraseña incorrectos.')
+    if (!user || user.role !== dto.role || !okPass) {
+      this.attempts.recordFailure(ip, dto.username) // solo cuentan los fallos de usuario o contraseña
+      throw new UnauthorizedException('Usuario o contraseña incorrectos.')
+    }
+    this.attempts.clear(ip, dto.username)
     // Estos avisos solo se dan cuando la contraseña ya es correcta
     if (!user.approved) throw new UnauthorizedException('Tu cuenta aún espera la aprobación de un administrador.')
     if (!user.active) throw new UnauthorizedException('Esta cuenta está en pausa. Habla con tu familia o docente.')

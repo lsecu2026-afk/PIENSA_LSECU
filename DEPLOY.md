@@ -51,7 +51,7 @@ El `.gitignore` ya excluye `.env`, `*.db`, `node_modules` y `dist`.
 | `JWT_EXPIRES_IN` | `7d` |
 | `CORS_ORIGIN` | `https://www.lenguajedesenas.org` (solo esa; es el único origen desde el que se usa la app) |
 | `ALLOW_MANUAL_LEARNED` | `false` |
-| `LOGIN_RATE_LIMIT` | `10` |
+| `TRUST_REAL_IP_HEADER` | `true` (solo en Railway: cuenta los intentos por la IP real de cada persona, que Railway entrega en `X-Real-IP`. Sin esto el límite de intentos no funciona detrás de su proxy) |
 | `ADMIN_USERNAME` | el usuario de tu cuenta de administrador (por ejemplo `admin.tunombre`) |
 | `ADMIN_PASSWORD` | la contraseña larga de administrador (mínimo 12 caracteres) |
 | `ADMIN_NAME` | tu nombre, tal como quieres verlo |

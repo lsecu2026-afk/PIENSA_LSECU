@@ -1,29 +1,31 @@
-import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common'
+import { Body, Controller, Get, HttpCode, Post, Req } from '@nestjs/common'
 import { Throttle } from '@nestjs/throttler'
 import type { User } from '@prisma/client'
+import { clientIp } from '../common/client-ip'
 import { CurrentUser, Public } from '../common/decorators'
 import { toPublic } from '../common/public-user'
 import { LoginDto, RegisterDto } from './auth.dto'
 import { AuthService } from './auth.service'
 
-// Intentos por minuto y por dirección en login y registro (se puede cambiar con LOGIN_RATE_LIMIT en .env)
-const AUTH_LIMIT = Number(process.env.LOGIN_RATE_LIMIT) || 10
+// Registros por minuto y por persona (cuenta todos, porque cada uno crea una cuenta). Se cambia con REGISTER_RATE_LIMIT.
+// Es holgado a propósito: una clase entera puede registrarse a la vez desde la misma IP.
+const REGISTER_LIMIT = Number(process.env.REGISTER_RATE_LIMIT) || 30
 
 @Controller('auth')
 export class AuthController {
   constructor(private auth: AuthService) {}
 
-  // Máximo 10 intentos por minuto desde la misma dirección (frena adivinar contraseñas)
+  // El login no usa el límite por peticiones: cuenta solo los intentos FALLIDOS (ver login-attempts.service.ts),
+  // así una clase que entra a la vez no se bloquea, pero adivinar contraseñas sí.
   @Public()
-  @Throttle({ default: { limit: AUTH_LIMIT, ttl: 60_000 } })
   @HttpCode(200)
   @Post('login')
-  login(@Body() dto: LoginDto) {
-    return this.auth.login(dto)
+  login(@Body() dto: LoginDto, @Req() req: Record<string, any>) {
+    return this.auth.login(dto, clientIp(req))
   }
 
   @Public()
-  @Throttle({ default: { limit: AUTH_LIMIT, ttl: 60_000 } })
+  @Throttle({ default: { limit: REGISTER_LIMIT, ttl: 60_000 } })
   @Post('register')
   register(@Body() dto: RegisterDto) {
     return this.auth.register(dto)

@@ -53,7 +53,7 @@ Todas las rutas piden `Authorization: Bearer <token>`, salvo login y registro.
 - Contraseñas con hash (bcrypt). Nunca se devuelven en ninguna respuesta.
 - Los permisos se validan en el servidor, no solo en la interfaz.
 - Pausar, eliminar o desaprobar una cuenta corta el acceso de inmediato, aunque su token siga vigente.
-- Límite de 10 intentos por minuto en login y registro (`LOGIN_RATE_LIMIT`), y 120 peticiones por minuto en general.
+- Límite de intentos de login **fallidos** (los aciertos no cuentan, para que una clase entera pueda entrar a la vez): 5 por minuto por usuario y 40 por minuto por IP. Registro: 30 por minuto. General: 1200 por minuto por IP. Todos se pueden cambiar con variables (ver `backend/.env.example`).
 - El administrador no puede pausar ni eliminar cuentas de administrador.
 - El tiempo de uso lo calcula el servidor con la diferencia entre latidos: varias pestañas no cuentan doble.
 
