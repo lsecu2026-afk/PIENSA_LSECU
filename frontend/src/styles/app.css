@@ -123,6 +123,27 @@ button { cursor: pointer; }
 .bt svg { width: 62px; height: 62px; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
+/* ---------- Contacto y redes (pie de la portada) ---------- */
+.contact { max-width: 880px; margin: 8px auto 0; padding: 18px 20px 34px; text-align: center; }
+.contact-title { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--purple-deep); margin-bottom: 12px; }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.contact .wa {
+  display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px 10px 14px; border-radius: 999px; text-align: left;
+  background: #1f9d55; color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 6px 14px rgba(31, 157, 85, 0.28);
+  transition: transform 0.15s ease;
+}
+.contact .wa:hover { transform: translateY(-2px); }
+.contact .wa svg { width: 30px; height: 30px; flex: none; }
+.contact .wa small { display: block; font-weight: 700; opacity: 0.92; font-size: 0.85rem; }
+.socials { display: flex; gap: 10px; }
+.soc {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--btn);
+  border: 2px solid var(--line); box-shadow: 0 4px 10px rgba(75, 42, 140, 0.1); transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.soc:hover { transform: translateY(-3px); border-color: var(--btn); }
+.soc svg { width: 24px; height: 24px; }
+.contact a:focus-visible { outline: 3px solid var(--btn); outline-offset: 3px; }
+
 /* ---------- Tarjeta base y roles ---------- */
 .panel { max-width: 880px; margin: 0 auto; background: var(--surface); border: 2px solid var(--line); border-radius: 32px; padding: 26px; box-shadow: var(--shadow); }
 .panel.wide { max-width: 1040px; }

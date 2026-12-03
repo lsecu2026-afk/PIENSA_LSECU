@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.jpg'
 import Animal from '../components/Animal'
 import Band from '../components/Band'
+import ContactBar from '../components/ContactBar'
 import Flag from '../components/Flag'
 import { ArrowIcon } from '../components/Icons'
 
@@ -65,6 +66,7 @@ export default function Welcome() {
         </div>
       </main>
       <Band />
+      <ContactBar />
     </>
   )
 }
