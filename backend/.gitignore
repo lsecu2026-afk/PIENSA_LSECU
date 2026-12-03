@@ -4,3 +4,5 @@ dist
 prisma/*.db
 prisma/*.db-journal
 prisma/schema.postgres.prisma
+.env.*
+!.env.example
