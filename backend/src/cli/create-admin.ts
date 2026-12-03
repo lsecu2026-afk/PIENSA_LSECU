@@ -14,12 +14,33 @@ async function main() {
     return
   }
 
-  const username = (process.env.ADMIN_USERNAME || '').trim().toLowerCase()
+  const rawUsername = process.env.ADMIN_USERNAME || ''
+  const username = rawUsername.trim().toLowerCase()
   const password = process.env.ADMIN_PASSWORD || ''
   const name = (process.env.ADMIN_NAME || 'Administración').trim()
 
-  if (!/^[\p{L}\p{N}._-]{3,30}$/u.test(username)) throw new Error('ADMIN_USERNAME debe tener de 3 a 30 caracteres (letras, números, . _ -).')
-  if (password.length < 12) throw new Error('ADMIN_PASSWORD debe tener al menos 12 caracteres.')
+  // En el arranque automático (--optional) un dato mal puesto no debe tumbar la API: se avisa y se sigue.
+  // Manualmente sí se falla, para que se note.
+  const problem = (msg: string) => {
+    if (process.argv.includes('--optional')) {
+      console.error(`AVISO: no se creó el administrador. ${msg} La API arranca igual; corrige la variable y vuelve a desplegar.`)
+      return undefined
+    }
+    throw new Error(msg)
+  }
+
+  if (!/^[\p{L}\p{N}._-]{3,30}$/u.test(username)) {
+    // El usuario no es secreto: se muestra tal cual llegó (entre corchetes) para ver espacios, comillas o símbolos de más.
+    const bad = [...new Set(username.replace(/[\p{L}\p{N}._-]/gu, '').split(''))].map((c) => JSON.stringify(c)).join(' ')
+    return void problem(
+      `ADMIN_USERNAME debe tener de 3 a 30 caracteres (letras, números, . _ -). Llegó [${rawUsername}] con ${rawUsername.length} caracteres` +
+        (bad ? `; caracteres no permitidos: ${bad}.` : '.'),
+    )
+  }
+  if (password.length < 12) {
+    // Nunca se muestra la contraseña, solo su largo.
+    return void problem(`ADMIN_PASSWORD debe tener al menos 12 caracteres (llegó con ${password.length}).`)
+  }
 
   const prisma = new PrismaClient()
   try {
